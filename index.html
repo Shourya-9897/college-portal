@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!--
+      COLLEGE PORTAL DASHBOARD
+
+      HOW TO USE THIS FILE:
+      1) This file controls the page structure (what appears on screen).
+      2) Edit text directly where you see headings, paragraphs, and list items.
+      3) Keep class names the same if possible, so CSS styling keeps working.
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Portal Dashboard</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <h2>College Portal Login</h2>
+        <p class="card-note">Login with role, user ID, and password.</p>
+        <label class="form-label" for="loginRoleSelect">Login As</label>
+        <select id="loginRoleSelect" class="role-select">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+        <label class="form-label" for="loginUserIdInput">User ID</label>
+        <input id="loginUserIdInput" type="text" placeholder="Enter your user ID" />
+        <label class="form-label" for="loginPasswordInput">Password</label>
+        <input id="loginPasswordInput" type="password" placeholder="Enter password" />
+        <p class="form-error" id="loginErrorMessage"></p>
+        <button class="simple-button" id="loginButton" type="button">Login</button>
+      </div>
+    </div>
+
+    <div id="portalApp" class="hidden">
+    <!--
+      =======================
+      SIDEBAR (LEFT PANEL)
+      =======================
+      Instructions for editing:
+      - Change portal title inside .portal-title
+      - Change student name inside .student-name
+      - Add/remove menu items in .nav-menu
+    -->
+    <aside class="sidebar" id="sidebar">
+      <h1 class="portal-title">College Portal</h1>
+
+      <div class="student-profile">
+        <!-- Simple image placeholder circle -->
+        <div class="profile-image-placeholder">S</div>
+        <p class="student-name">Shourya Singh</p>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+        <a href="#" class="nav-link hidden" data-page="students" id="studentsNavLink">Students</a>
+        <a href="#" class="nav-link" data-page="content">Content</a>
+        <a href="#" class="nav-link" data-page="profile">Profile</a>
+        <a href="#" class="nav-link" data-page="marks">Marks</a>
+        <a href="#" class="nav-link" data-page="attendance">Attendance</a>
+        <a href="#" class="nav-link" data-page="notices">Notices</a>
+        
+      </nav>
+    </aside>
+
+    <!--
+      ============================================================
+      MAIN CONTENT AREA
+      ============================================================
+      This is everything to the right of the sidebar.
+    -->
+    <main class="main-content">
+      <!--
+        TOP BAR (HEADER)
+        HOW TO EDIT THIS SECTION:
+        - Change title text to match the current page
+        - Button currently toggles sidebar for smaller screens
+      -->
+      <header class="top-bar">
+        <h2 class="page-title" id="pageTitle">Dashboard</h2>
+        <div class="top-bar-actions">
+          <span class="role-label">Logged in as:</span>
+          <span id="activeRoleBadge" class="role-badge">Student</span>
+          <button class="simple-button secondary-button" id="logoutButton" type="button">
+            Logout
+          </button>
+          <button class="simple-button" onclick="toggleSidebar()">
+            Toggle Menu
+          </button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD PAGE -->
+      <div id="dashboardPage">
+        <!--
+          WELCOME SECTION
+          HOW TO EDIT THIS SECTION:
+          - Update welcome message and support text as needed
+        -->
+        <section class="welcome-section card">
+          <h3>Welcome Student</h3>
+          <p>Track your marks, attendance, and updates easily.</p>
+        </section>
+
+        <!--
+          PROFILE DISPLAY CARD (Facebook-inspired, simplified)
+          HOW TO EDIT THIS SECTION:
+          - This card shows current profile data.
+          - IDs are used by JavaScript. Keep IDs unchanged unless you also update script.js.
+        -->
+        <section class="profile-card card" id="profileCard">
+          <div class="profile-banner" id="profileDisplayBanner"></div>
+          <div class="profile-card-header">
+            <div class="profile-avatar-wrap">
+              <img
+                id="profileDisplayImage"
+                class="profile-avatar"
+                src=""
+                alt="Student Profile Avatar"
+              />
+            </div>
+            <div class="profile-main-info">
+              <h3 id="profileDisplayName">Student Name</h3>
+            </div>
+          </div>
+
+          <div class="profile-details-grid">
+            <p><strong>Date of Birth:</strong> <span id="profileDisplayDob">-</span></p>
+            <p>
+              <strong>University:</strong> <span id="profileDisplayUniversity">-</span>
+            </p>
+            <p>
+              <strong>Roll Number:</strong> <span id="profileDisplayRoll">-</span>
+            </p>
+            <p><strong>Email:</strong> <span id="profileDisplayEmail">-</span></p>
+          </div>
+        </section>
+
+        <!--
+          INFO CARDS SECTION
+          HOW TO EDIT THIS SECTION:
+          - Change card titles (Marks, Attendance, Notices)
+          - Change dummy numbers in .card-value
+        -->
+        <section class="info-cards">
+          <div class="info-card card">
+            <h4>Marks</h4>
+            <p class="card-value" id="marksValue">82%</p>
+            <p class="card-note">Overall average</p>
+          </div>
+
+          <div class="info-card card">
+            <h4>Attendance</h4>
+            <p class="card-value" id="attendanceValue">91%</p>
+            <p class="card-note">Current semester</p>
+          </div>
+
+          <div class="info-card card">
+            <h4>Notices</h4>
+            <p class="card-value" id="noticeValue">4</p>
+            <p class="card-note">Unread notices</p>
+          </div>
+        </section>
+
+        <!--
+          ACTIVITY / UPDATES SECTION
+          HOW TO EDIT THIS SECTION:
+          - Add more <li> items for more updates
+          - Replace dummy text with real updates later
+        -->
+        <section class="updates-section card">
+          <h3>Recent Updates</h3>
+          <ul class="updates-list">
+            <li>Assignment uploaded</li>
+            <li>Exam schedule released</li>
+            <li>New notice posted</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- STUDENTS PAGE (TEACHER ONLY) -->
+      <div id="studentsPage" class="hidden">
+        <section class="card marks-header-card">
+          <h3>Students Management</h3>
+          <p class="card-note">
+            Teacher mode: Search students, edit any student profile, and add new students.
+          </p>
+        </section>
+
+        <section class="card">
+          <h4>Search Students</h4>
+          <div class="teacher-search-grid">
+            <div>
+              <label class="form-label" for="teacherCourseFilter">Course</label>
+              <select id="teacherCourseFilter">
+                <option value="">All Courses</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="teacherStudentNameFilter">Student Name</label>
+              <input id="teacherStudentNameFilter" type="text" placeholder="Enter student name" />
+            </div>
+          </div>
+          <div id="teacherSearchResults" class="teacher-search-results"></div>
+        </section>
+
+        <section class="card" id="studentDetailsCard">
+          <h4>Edit Student Profile</h4>
+          <p class="card-note">Select a student below, then update their profile details and save.</p>
+          <form id="teacherStudentProfileForm" class="profile-form hidden">
+            <label class="form-label" for="editStudentName">Full Name</label>
+            <input id="editStudentName" type="text" placeholder="Student full name" />
+
+            <label class="form-label" for="editStudentCourse">Course</label>
+            <input id="editStudentCourse" type="text" placeholder="e.g. B.Tech CSE" />
+
+            <label class="form-label" for="editStudentRoll">Roll Number</label>
+            <input id="editStudentRoll" type="text" placeholder="e.g. CS-2026-101" />
+
+            <label class="form-label" for="editStudentEmail">Email</label>
+            <input id="editStudentEmail" type="email" placeholder="student@college.edu" />
+
+            <label class="form-label" for="editStudentPhone">Phone Number</label>
+            <input id="editStudentPhone" type="text" placeholder="Enter phone number" />
+
+            <label class="form-label" for="editStudentAddress">Permanent Address</label>
+            <textarea
+              id="editStudentAddress"
+              class="profile-textarea"
+              rows="3"
+              placeholder="Enter permanent address"
+            ></textarea>
+
+            <p class="form-error" id="editStudentProfileError"></p>
+            <div class="modal-actions">
+              <button type="submit" class="simple-button">Save Student Profile</button>
+            </div>
+          </form>
+          <p id="selectStudentProfileHint" class="card-note">Select a student from the search table to edit their profile.</p>
+        </section>
+
+        <section class="card">
+          <h4>Add Student</h4>
+          <form id="addStudentForm" class="profile-form">
+            <label class="form-label" for="newStudentName">Full Name</label>
+            <input id="newStudentName" type="text" placeholder="Enter student full name" />
+
+            <label class="form-label" for="newStudentCourse">Course</label>
+            <input id="newStudentCourse" type="text" placeholder="e.g. B.Tech CSE" />
+
+            <label class="form-label" for="newStudentRoll">Roll Number</label>
+            <input id="newStudentRoll" type="text" placeholder="e.g. CS-2026-101" />
+
+            <label class="form-label" for="newStudentUserId">Student User ID</label>
+            <input id="newStudentUserId" type="text" placeholder="e.g. cs2026101" />
+
+            <label class="form-label" for="newStudentPassword">Student Password</label>
+            <input id="newStudentPassword" type="text" placeholder="Set login password" />
+
+            <label class="form-label" for="newStudentEmail">Email</label>
+            <input id="newStudentEmail" type="email" placeholder="student@college.edu" />
+
+            <label class="form-label" for="newStudentPhone">Phone Number</label>
+            <input id="newStudentPhone" type="text" placeholder="Enter phone number" />
+
+            <label class="form-label" for="newStudentAddress">Address</label>
+            <textarea
+              id="newStudentAddress"
+              class="profile-textarea"
+              rows="3"
+              placeholder="Enter permanent address"
+            ></textarea>
+
+            <p class="form-error" id="addStudentErrorMessage"></p>
+            <div class="modal-actions">
+              <button type="submit" class="simple-button">Add Student</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- CONTENT PAGE -->
+      <div id="contentPage" class="hidden">
+        <section class="card marks-header-card">
+          <h3>Faculty Content</h3>
+          <p class="card-note" id="contentRoleHint">
+            Students can view content. Teachers can upload and manage content.
+          </p>
+        </section>
+
+        <section class="card" id="contentUploadCard">
+          <h4>Upload Content (Teacher Only)</h4>
+          <form id="contentUploadForm" class="profile-form">
+            <label class="form-label" for="contentTitleInput">Content Title</label>
+            <input id="contentTitleInput" type="text" placeholder="e.g. Unit 3 Notes" />
+
+            <label class="form-label" for="contentCourseInput">Course</label>
+            <input id="contentCourseInput" type="text" placeholder="e.g. B.Tech CSE" />
+
+            <label class="form-label" for="contentFileInput">Upload PDF File</label>
+            <input
+              id="contentFileInput"
+              type="file"
+              accept="application/pdf"
+            />
+
+            <label class="form-label" for="contentDescriptionInput">Description</label>
+            <textarea
+              id="contentDescriptionInput"
+              class="profile-textarea"
+              rows="3"
+              placeholder="Short description of uploaded content"
+            ></textarea>
+
+            <p class="form-error" id="contentErrorMessage"></p>
+            <div class="modal-actions">
+              <button type="submit" class="simple-button">Upload Content</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h4>Available Content</h4>
+          <div id="contentListContainer"></div>
+        </section>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="profilePage" class="hidden">
+        <section class="card profile-editor-card" id="teacherProfileView">
+          <h3>Teacher Profile</h3>
+          <p class="card-note">Your faculty information (read-only).</p>
+          <div class="teacher-profile-details profile-details-grid">
+            <p><strong>Name:</strong> <span id="teacherProfileName">-</span></p>
+            <p><strong>Mobile No.:</strong> <span id="teacherProfilePhone">-</span></p>
+            <p><strong>Role:</strong> <span id="teacherProfileRole">Teacher</span></p>
+            <p><strong>Subject:</strong> <span id="teacherProfileSubject">-</span></p>
+          </div>
+        </section>
+
+        <div id="studentProfileContent">
+        <section class="card profile-editor-card">
+          <h3>Profile Settings</h3>
+          <p class="card-note">
+            Manage your personal details. Name, DOB, University, and Roll Number are
+            teacher/university controlled and cannot be changed here.
+          </p>
+        </section>
+
+        <section class="card profile-section">
+          <h4>Personal Details</h4>
+          <form id="personalDetailsForm" class="profile-form">
+            <label class="form-label" for="fullNameInput">Full Name (read-only)</label>
+            <input id="fullNameInput" type="text" readonly />
+
+            <label class="form-label" for="dobInput">Date of Birth (read-only)</label>
+            <input id="dobInput" type="date" readonly />
+
+            <label class="form-label" for="universityInput">University (read-only)</label>
+            <input id="universityInput" type="text" readonly />
+
+            <label class="form-label" for="rollNumberInput">Roll Number (read-only)</label>
+            <input id="rollNumberInput" type="text" readonly />
+
+            <label class="form-label" for="phoneInput">Phone Number</label>
+            <input id="phoneInput" type="text" placeholder="Enter phone number" />
+
+            <label class="form-label" for="emailInput">Email</label>
+            <input id="emailInput" type="email" placeholder="example@college.edu" />
+
+            <label class="form-label" for="bannerInput">Profile Banner URL</label>
+            <input
+              id="bannerInput"
+              type="url"
+              placeholder="https://example.com/your-banner-image.jpg"
+            />
+
+            <label class="form-label">Profile Photo</label>
+            <div class="modal-avatar-wrapper">
+              <img id="profileImagePreview" class="profile-avatar large" src="" alt="Profile preview" />
+              <div class="avatar-hover-text">Change Photo</div>
+            </div>
+            <div class="image-buttons-row">
+              <label class="simple-button secondary-button" for="profileImageInput"
+                >Change Photo</label
+              >
+              <button class="simple-button danger-button" id="removePhotoButton" type="button">
+                Remove Photo
+              </button>
+            </div>
+            <input type="file" id="profileImageInput" accept="image/*" hidden />
+          </form>
+        </section>
+
+        <section class="card profile-section">
+          <h4>Permanent Address</h4>
+          <form id="addressForm" class="profile-form">
+            <label class="form-label" for="addressInput">Permanent Address</label>
+            <textarea
+              id="addressInput"
+              class="profile-textarea"
+              rows="4"
+              placeholder="Enter permanent address"
+            ></textarea>
+          </form>
+        </section>
+
+        <section class="card profile-section">
+          <h4>Social / Online Profiles</h4>
+          <form id="socialForm" class="profile-form">
+            <label class="form-label" for="githubInput">GitHub URL</label>
+            <input id="githubInput" type="url" placeholder="https://github.com/username" />
+
+            <label class="form-label" for="facebookInput">Facebook URL</label>
+            <input id="facebookInput" type="url" placeholder="https://facebook.com/username" />
+
+            <label class="form-label" for="instagramInput">Instagram URL</label>
+            <input id="instagramInput" type="url" placeholder="https://instagram.com/username" />
+
+            <label class="form-label" for="linkedinInput">LinkedIn URL</label>
+            <input id="linkedinInput" type="url" placeholder="https://linkedin.com/in/username" />
+          </form>
+
+          <div class="social-links-preview">
+            <p><strong>Saved Links:</strong></p>
+            <a id="githubLink" class="social-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a id="facebookLink" class="social-link" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="instagramLink" class="social-link" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a id="linkedinLink" class="social-link" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </section>
+
+        <section class="card profile-section">
+          <h4>Security</h4>
+          <p class="card-note">
+            Password management will be added in backend phase. For now this is display only.
+          </p>
+          <label class="form-label" for="passwordPlaceholder">Password</label>
+          <input id="passwordPlaceholder" type="password" value="********" readonly />
+        </section>
+
+        <div class="card">
+          <p class="form-error" id="formErrorMessage"></p>
+          <div class="modal-actions">
+            <button type="button" class="simple-button secondary-button" id="resetProfileButton">
+              Reset Unsaved Changes
+            </button>
+            <button type="button" class="simple-button" id="saveProfileButton">
+              Save Profile
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- MARKS PAGE -->
+      <div id="marksPage" class="hidden">
+        <section class="card marks-header-card">
+          <h3>Student Marks</h3>
+          <p class="card-note" id="marksRoleHint">
+            Students can only view marks. Teachers can edit and save marks.
+          </p>
+        </section>
+
+        <section class="card hidden" id="marksStudentPickerCard">
+          <h4>All Students</h4>
+          <p class="card-note">Select a student to view or update their marks anytime.</p>
+          <div id="marksStudentPicker" class="teacher-search-results"></div>
+        </section>
+
+        <section class="card">
+          <div class="marks-table-wrapper">
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Marks (out of 100)</th>
+                </tr>
+              </thead>
+              <tbody id="marksTableBody"></tbody>
+            </table>
+          </div>
+          <p class="form-error" id="marksErrorMessage"></p>
+          <div class="modal-actions">
+            <button type="button" class="simple-button" id="saveMarksButton">
+              Save Marks
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ATTENDANCE PAGE -->
+      <div id="attendancePage" class="hidden">
+        <section class="card marks-header-card">
+          <h3>Student Attendance</h3>
+          <p class="card-note" id="attendanceRoleHint">
+            Students can only view attendance. Teachers can edit and save attendance.
+          </p>
+        </section>
+
+        <section class="card hidden" id="attendanceStudentPickerCard">
+          <h4>All Students</h4>
+          <p class="card-note">Select a student to view or update their attendance anytime.</p>
+          <div id="attendanceStudentPicker" class="teacher-search-results"></div>
+        </section>
+
+        <section class="card">
+          <div class="marks-table-wrapper">
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Attendance (%)</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+          <p class="form-error" id="attendanceErrorMessage"></p>
+          <div class="modal-actions">
+            <button type="button" class="simple-button" id="saveAttendanceButton">
+              Save Attendance
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- NOTICES PAGE -->
+      <div id="noticesPage" class="hidden">
+        <section class="card marks-header-card">
+          <h3>College Notices</h3>
+          <p class="card-note" id="noticesRoleHint">
+            Students can only view notices. Teachers can add or remove notices.
+          </p>
+        </section>
+
+        <section class="card" id="noticeEditorCard">
+          <label class="form-label" for="noticeInput">New Notice</label>
+          <textarea
+            id="noticeInput"
+            class="profile-textarea"
+            rows="3"
+            placeholder="Write notice for students"
+          ></textarea>
+          <p class="form-error" id="noticeErrorMessage"></p>
+          <div class="modal-actions">
+            <button type="button" class="simple-button" id="addNoticeButton">Add Notice</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h4>All Notices</h4>
+          <ul id="noticesList" class="updates-list"></ul>
+        </section>
+      </div>
+    </main>
+    </div>
+
+    <!-- Simple toast message -->
+    <div class="toast hidden" id="saveToast">Profile updated successfully</div>
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
